@@ -2,20 +2,7 @@
 globs: "**/*.ts,**/*.tsx,**/*.js,**/*.jsx"
 ---
 
-# Code Quality Checklist
-
-Before declaring done, verify:
-
-- Does this actually solve the stated problem?
-- Any obvious bugs, off-by-one, unhandled cases?
-- Is error handling present and meaningful?
-- Any security issues (injection, auth bypass, data exposure)?
-- Is the code readable to someone who didn't write it?
-- Names descriptive and consistent with codebase conventions?
-- Any dead code, debugging artifacts, or abandoned TODOs?
-- Any unnecessary new dependencies?
-- Could this break existing functionality?
-- Does this pass the Refactoring Bar? (see below)
+# Code Quality
 
 ## Rules
 
