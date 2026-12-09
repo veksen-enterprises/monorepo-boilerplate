@@ -6,10 +6,11 @@ Turborepo starter for Vite + React apps with a shared Base UI component library.
 step-by-step runbook for backfilling every placeholder (repo name, vision, context, design
 tokens, database, MCP, skills) and stripping the demo.
 
-**Read `VISION.md` for product direction** — the north star, guiding principle,
-values, components, non-goals, and open questions. Use it to judge whether a change
-serves the product. (It ships as a template; fill it before building features. The
-always-on short form is `.claude/vision-digest.md`, injected each session.)
+**`VISION.md` holds product direction** — the north star, guiding principle,
+values, components, non-goals, and open questions. Read it before a product decision,
+to judge whether a change serves the product. (It ships as a template; fill it before
+building features. The always-on short form is `.claude/vision-digest.md`, injected each
+session.)
 
 ## Stack
 
