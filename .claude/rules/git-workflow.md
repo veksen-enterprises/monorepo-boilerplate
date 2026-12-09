@@ -1,7 +1,3 @@
----
-globs: "*"
----
-
 # Git Workflow
 
 ## Branch Discipline

@@ -1,5 +1,10 @@
 ---
-globs: "**/migrations/**,**/drizzle/**,**/prisma/**,**/knexfile.*,**/schema*.ts"
+paths:
+  - "**/migrations/**"
+  - "**/drizzle/**"
+  - "**/prisma/**"
+  - "**/knexfile.*"
+  - "**/schema*.ts"
 ---
 
 # Migrations

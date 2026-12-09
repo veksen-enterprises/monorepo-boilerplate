@@ -1,7 +1,3 @@
----
-globs: "**/*.ts,**/*.tsx,**/*.js,**/*.jsx"
----
-
 # Code Quality
 
 ## Rules
