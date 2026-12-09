@@ -10,7 +10,7 @@ Run `git diff` and review for:
 6. **Code clarity** — readable? Good names? Unnecessary complexity?
 7. **Dead code** — debugging leftovers, commented-out code, stray TODOs.
 8. **Consistency** — follows existing codebase patterns?
-9. **Scope** — does the diff contain ONLY task-related changes (no drive-by reformatting)?
+9. **Scope** — does the diff contain only task-related changes (no drive-by reformatting)?
 10. **Comments** — explain WHY not WHAT? Any AI-slop comments?
 
 Provide prioritized findings. If everything looks good, say so.

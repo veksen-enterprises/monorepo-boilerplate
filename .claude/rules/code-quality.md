@@ -12,7 +12,7 @@
 ## Scope Discipline
 
 - One task per branch/PR. No drive-by cleanups mixed with feature work.
-- Before finishing, ask: "does this diff contain ONLY task-related changes?" Revert unrelated hunks — including formatter reflows of files you didn't otherwise touch.
+- Before finishing, ask: "does this diff contain only task-related changes?" Revert unrelated hunks — including formatter reflows of files you didn't otherwise touch.
 - If you notice an unrelated problem, note it (or file an issue) rather than fixing it inline.
 
 ## Refactoring Bar
