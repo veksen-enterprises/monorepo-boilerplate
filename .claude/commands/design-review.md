@@ -1,4 +1,4 @@
-Perform a design review of the current uncommitted UI changes using a subagent (clean context).
+Perform a design review of the current uncommitted UI changes, in this session. Hand it to a subagent, given only the diff and this file, when the UI diff is large or a read not anchored on your own reasoning is worth the extra cost.
 
 Scope: only files touching the UI layer — components, routes/pages, styles, `packages/ui`.
 If `git diff` has no UI changes, say so and stop.

@@ -5,7 +5,7 @@ Run the completion checklist before declaring work done.
 3. **Format:** Run `npm run format`. Ensure all files are formatted.
 4. **Types:** Run `npm run check-types`. Zero errors.
 5. **Build:** Run `npm run build`. Must succeed. Fix any errors.
-6. **Self-review:** Run `/review` (subagent code review of `git diff`). Resolve findings.
+6. **Self-review:** Run `/review` on `git diff`. Resolve findings.
 7. **UI / React checks:** If the diff touches the UI layer, run `/design-review` and resolve every `[lint]`/`[axe]` finding. If it touches React components or hooks, run the `react-doctor` skill (`npx react-doctor@latest --no-telemetry --scope changed`) and fix any new issues.
 8. **Scope check:** Confirm the diff contains ONLY task-related changes. Revert unrelated hunks (including stray formatter reflows).
 9. **Rebase:**

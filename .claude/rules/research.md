@@ -12,7 +12,7 @@
 1. Read the project's own code first — grep for existing usage patterns.
 2. Read official documentation (use WebFetch or the context7 MCP). Don't rely on training data for library APIs — they change.
 3. Read dependency source code when docs are insufficient, especially for event handling, lifecycle hooks, and edge cases in UI component libraries.
-4. Use subagents for deep research to avoid polluting main context.
+4. Delegate research to a subagent when it splits into independent tracks or would read far more than you need to keep; a few reads or searches are faster done yourself.
 
 ## Third-Party Component Rule
 
