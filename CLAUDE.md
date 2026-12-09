@@ -27,7 +27,7 @@ This project requires **Node 24.x** (see `.nvmrc` and `engines` in `package.json
 . "$NVM_DIR/nvm.sh" && nvm use
 ```
 
-If `node --version` does not show `v24.x`, do NOT proceed with npm commands.
+If `node --version` does not show `v24.x`, don't run npm commands: `engines` requires Node 24.
 
 ## Commands
 
