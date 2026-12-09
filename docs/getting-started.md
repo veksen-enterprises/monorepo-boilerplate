@@ -64,8 +64,8 @@ The starter ships **purple-by-default** components (the canonical AI-slop tell),
 
 ## 5. Database — set up or delete
 
-The starter has **no database wired in**, only the convention and a local Postgres for when you add
-one (the `database` skill at `.claude/skills/database/` + `.claude/rules/migrations.md`).
+The starter's two sample backends (`apps/api-fastify`, `apps/api-go`) use a local Postgres, with the
+conventions in the `database` skill at `.claude/skills/database/` + `.claude/rules/migrations.md`.
 
 - **Set up:** pick your stack (Postgres + a typed ORM is the house default). `docker compose up -d`
   starts local Postgres; `cp .env.example .env` and set `DATABASE_URL`. Add your ORM, put the
