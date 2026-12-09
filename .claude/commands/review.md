@@ -1,4 +1,4 @@
-Perform a self-code-review of the current uncommitted changes using a subagent (clean context).
+Review the current uncommitted changes against the checklist below, in this session. Hand it to a subagent, given only the diff and this checklist, when the diff is large or a read not anchored on your own reasoning is worth the extra cost.
 
 Run `git diff` and review for:
 
