@@ -1,8 +1,8 @@
 Start work on an issue, anchored to the vision.
 
-**First, feed the vision.** Read `.claude/vision-digest.md` (the always-on north star). Every
-decision below is judged against the guiding principle and values it names. (If the vision is
-still the unfilled template, say so and proceed on the task's own merits.)
+Judge every decision below against the guiding principle and values in the vision digest
+injected at session start. (If the vision is still the unfilled template, say so and proceed on
+the task's own merits.)
 
 Then:
 
@@ -19,10 +19,10 @@ Then:
    - What changes, which files, the approach, risks, tests needed.
    - **Vision check:** one line naming which value(s) from the vision this serves — and whether
      it fits the guiding principle or pulls against it (if so, reconsider).
-5. **Grill the plan.** Hand the mini plan to `/grill-me` and let it interview you until every
-   open branch of the design is resolved — don't present a plan that hasn't survived the
-   grilling. Skip only for trivial, single-file changes with nothing to stress-test; say so
-   explicitly when you do.
-6. **Wait for confirmation.** Do NOT write code until the grilled plan is approved.
+5. **Settle open decisions.** If the plan leaves a design question only the user can answer
+   (a product call, a trade-off between two workable designs), ask it now, or run the `grilling`
+   skill (`mattpocock-skills` plugin) when there are several. A plan with no such question goes
+   straight to step 6.
+6. **Wait for confirmation.** Write no code until the plan is approved.
 
 Task: $ARGUMENTS
