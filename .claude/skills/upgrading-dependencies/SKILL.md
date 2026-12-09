@@ -5,7 +5,7 @@ description: Upgrade, add or remove dependencies in this monorepo. Use when bump
 
 # Upgrading dependencies
 
-One package moves per commit, one major per PR, and nothing is done until the change has run where users run it. A green suite proves the code compiles against the new version. The app running on it proves the upgrade. This skill is the explicit ask for `npm run build` and `npm run dev` that `CLAUDE.md` requires.
+One package moves per commit, one major per PR, and nothing is done until the change has run where users run it. A green suite proves the code compiles against the new version. The app running on it proves the upgrade. This skill is the explicit ask for `npm run dev` that `CLAUDE.md` requires.
 
 ## Fixed points
 
