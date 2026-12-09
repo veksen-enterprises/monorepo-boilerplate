@@ -4,17 +4,18 @@ globs: "**/*.test.*,**/*.spec.*,**/tests/**,**/test/**,**/__tests__/**"
 
 # Testing Philosophy
 
-The principles below apply to every test in this codebase, regardless of layer.
+The principles below apply to every test in this codebase, regardless of layer. This file
+decides what to mock; the layer files describe only how each layer is tested.
 
 ## What to test: The Metz Grid
 
 Classify every behavior by **message direction** and **type** (Sandi Metz, "Magic Tricks of Testing"):
 
-| Message               | Query (returns value)             | Command (causes side effect)         |
-| --------------------- | --------------------------------- | ------------------------------------ |
-| **Incoming**          | Assert the return value           | Assert direct public side effects    |
-| **Outgoing**          | Do NOT test (stub for setup only) | Mock and verify the message was sent |
-| **To self (private)** | Do NOT test                       | Do NOT test                          |
+| Message               | Query (returns value)             | Command (causes side effect)                           |
+| --------------------- | --------------------------------- | ------------------------------------------------------ |
+| **Incoming**          | Assert the return value           | Assert direct public side effects                      |
+| **Outgoing**          | Do NOT test (stub for setup only) | Unmanaged system: mock and verify the message was sent |
+| **To self (private)** | Do NOT test                       | Do NOT test                                            |
 
 - **Incoming messages** are your public API. Test what they return or what observable state they change.
 - **Outgoing commands** to external systems (analytics, third-party APIs, webhooks) are the only place to verify that a call was made. The call IS the behavior.
@@ -25,25 +26,26 @@ Classify every behavior by **message direction** and **type** (Sandi Metz, "Magi
 
 Decide what to mock based on **managed vs unmanaged dependencies** (Vladimir Khorikov, "Unit Testing"):
 
-- **Managed dependencies** (your own state, your own modules): You control them. Do NOT mock them. Test with real instances.
-- **Unmanaged dependencies** (network, third-party APIs, browser APIs unavailable in the test env): Other systems own the contract. MOCK these.
+- **Managed dependencies** (your own state, your own modules, your database): you control them, so test with real instances. Communications with them are implementation details.
+- **Unmanaged dependencies** (network, third-party APIs, email, Slack, time, browser APIs unavailable in the test env): other systems own the contract, so mock these.
+
+Business logic is extracted into pure functions and unit-tested with no mocks (`testing-utilities.md`).
 
 In practice for this project:
 
-- **Mock**: network calls (`fetch`, external APIs — prefer MSW over stubbing `fetch`), time/dates (`vi.useFakeTimers`), browser APIs not available under jsdom (e.g. `matchMedia`, `IntersectionObserver`), third-party SDKs.
-- **Do NOT mock**: your own utilities, your own components, your own hooks, context providers (wrap with the real provider instead).
+- **Mock**: network calls (`fetch`, external APIs — prefer MSW over stubbing `fetch`), email and chat senders, time/dates (`vi.useFakeTimers`), browser APIs not available under jsdom (e.g. `matchMedia`, `IntersectionObserver`), third-party SDKs (e.g. the Clerk token verifier).
+- **Don't mock**: the database (use a real Postgres, see `testing-api.md`), your own services and repositories, utilities, components, hooks, context providers (wrap with the real provider instead).
 
 ## `toHaveBeenCalledWith` — decision framework
 
-By default, **do not use it**. It verifies wiring (implementation), not behavior, and breaks when internals are refactored (Fowler: "Mockist tests are more coupled to the implementation of a method").
+By default, don't use it. It verifies wiring (implementation), not behavior, and breaks when internals are refactored (Fowler: "Mockist tests are more coupled to the implementation of a method").
 
-Use it ONLY when the call IS the observable behavior:
+Use it only when the call is the observable behavior:
 
-1. **External side effects**: The outcome is that the call happened (analytics tracked, webhook fired). There is no return value to check.
-2. **Callback props**: A component's contract is that it calls `onSelect(id)` / `onSubmit(values)`. Verifying the callback fired with the right args IS the behavior.
-3. **Computed values only passed to a dependency**: The code computes something (counting, dedup, defaulting) that isn't in the return value or rendered output. Call verification is the only way to assert it.
+1. **Outgoing commands to unmanaged systems**: the outcome is that the call happened (email sent, webhook fired, analytics tracked). There is no return value to check.
+2. **Callback props**: a component's contract is that it calls `onSelect(id)` / `onSubmit(values)`. Verifying the callback fired with the right args is the behavior.
 
-For everything else, assert the **end result** — the return value or the rendered output. That proves the system works without coupling to how it works.
+For everything else, assert the **end result**: the return value, the rendered output, or the row written. A value passed only to the database is checked by reading the row back. A complex computation is extracted into a pure function and tested by its output.
 
 ## Test naming
 
