@@ -46,16 +46,21 @@ Don't run `npm run dev` unless asked: it is long-running and noisy.
 
 ## Local Database
 
-No database is wired in by default. When you add one, follow the `database` skill
+The two sample backends use Postgres: `apps/api-fastify` through Drizzle (migrations generated
+into `apps/api-fastify/drizzle/`) and `apps/api-go` through pgx (goose SQL in
+`apps/api-go/internal/store/migrations/`, applied on start). Follow the `database` skill
 (`.claude/skills/database/`) and `.claude/rules/migrations.md`: `docker compose up -d`
 starts a local Postgres (the house default — swap if
-needed), then `cp .env.example .env` and set `DATABASE_URL`. Migrations are generated and
-write-once; `.claude/hooks/block-manual-migrations.sh` blocks hand-editing the migrations
-directory. Delete these pieces if the project has no DB.
+needed), then `cp .env.example .env` and set `DATABASE_URL`. Migrations are
+write-once; `.claude/hooks/block-manual-migrations.sh` blocks edits under a `migrations/` or
+`drizzle/` directory. Delete these pieces if the project has no DB.
 
 ## Architecture
 
 - `apps/app/` — Main Vite + React application (TanStack Router; `routeTree.gen.ts` is generated)
+- `apps/api-fastify/` — Sample Connect RPC backend (Fastify, Drizzle, Postgres)
+- `apps/api-go/` — The same service in Go (connect-go, pgx, goose)
+- `packages/proto/` — The `notes.v1` RPC contract and its generated code (`npm run generate -w @repo/proto`)
 - `packages/ui/` — Shared React component library (Base UI + CVA)
 - `packages/typescript-config/` — Shared TypeScript configs
 - `packages/tailwind-config/` — Shared Tailwind CSS config
