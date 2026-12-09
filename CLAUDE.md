@@ -41,7 +41,7 @@ npm run test:coverage # turbo run test:coverage
 npm run build         # turbo run build
 ```
 
-Do NOT run `npm run dev` or `npm run build` unless explicitly asked (`dev` is long-running and noisy).
+Don't run `npm run dev` unless asked: it is long-running and noisy.
 
 ## Local Database
 
