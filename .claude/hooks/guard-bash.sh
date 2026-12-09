@@ -4,7 +4,7 @@ cmd=$(jq -r '.tool_input.command // ""')
 
 case "$cmd" in
   *"rm -rf /"*|*"rm -rf ~"*|*"rm -rf ."*|*"git reset --hard"*|*"git push --force"*|*"git push -f "*)
-    echo "Blocked: destructive command. Use a safer alternative (e.g. --force-with-lease on a feature branch)." >&2
+    echo "Blocked: destructive command (rm -rf on /, ~ or a path starting with '.', git reset --hard, or git push --force/-f, which includes --force-with-lease). For a force-push the work needs, give the user the exact command to run." >&2
     exit 2
     ;;
 esac
