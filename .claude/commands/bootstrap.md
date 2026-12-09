@@ -44,8 +44,8 @@ Decompose the setup into atomic, ordered issues. Each must be:
 
 ### Step 5: Create Issues
 
-Use `gh issue create` for each (or the vendored `/to-tickets` skill), with a clear title,
-description, acceptance criteria, and dependency references.
+Use `gh issue create` for each (or the `to-tickets` skill from the `mattpocock-skills` plugin),
+with a clear title, description, acceptance criteria, and dependency references.
 
 ### Step 6: Present and Confirm
 

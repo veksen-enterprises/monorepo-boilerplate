@@ -22,6 +22,6 @@ default (Drizzle, Prisma, Kysely, Knex; your call). Migration discipline lives i
   is derived from it via migrations.
 - Prefer the typed query builder over raw SQL. When raw SQL is unavoidable, parameterize it —
   never interpolate user input into a query string.
-- Any schema change goes through a migration — see `migrations.md`.
+- Any schema change goes through a migration — see `.claude/rules/migrations.md`.
 - If you have a query-analysis tool (an `EXPLAIN`/planner, a Query Doctor-style MCP), validate the
   plan of any new or changed query instead of reasoning about it by hand.

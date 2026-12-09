@@ -11,7 +11,7 @@ paths:
 
 Migrations are **generated from your schema, ordered, and write-once** — whatever tool you use
 (drizzle-kit, Prisma Migrate, Knex, …). The discipline below is the same across tools; adapt the
-commands to yours. Setup and query conventions live in `database.md`.
+commands to yours. Setup and query conventions live in `.claude/skills/database/database.md`.
 
 ## Rules
 
