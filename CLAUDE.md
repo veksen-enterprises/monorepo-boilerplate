@@ -76,10 +76,11 @@ Work is done when `/finish` passes: tests, lint, format, check-types and build a
 
 ## Honesty Policy
 
-- NEVER say something works if you cannot validate it.
-- NEVER say something is complete if you haven't verified it.
-- If unsure, ASK. Don't guess, don't take shortcuts.
-- If a fix fails twice for the same issue, STOP. Analyze root cause first.
+- Never say something works or is complete without having checked it (ran it, read the
+  output). Otherwise say what you did not verify.
+- Make routine judgment calls yourself. Ask when different readings of the request would lead
+  to materially different work.
+- If a fix fails twice for the same issue, stop and find the root cause before a third attempt.
 
 ## Git Workflow
 

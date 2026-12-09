@@ -49,7 +49,7 @@ description, acceptance criteria, and dependency references.
 
 ### Step 6: Present and Confirm
 
-Present the full issue list with its dependency order. WAIT for confirmation.
+Present the full issue list with its dependency order, and wait for confirmation.
 
 ### Step 7: Implement Sequentially
 
