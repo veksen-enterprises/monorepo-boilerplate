@@ -86,8 +86,7 @@ verify UI). Keep them, add your own, or trim — and mirror the list in
 `.claude/skills/` is vendored via `npx skills` and tracked in `skills-lock.json`.
 
 - **Prune** what you don't want with `npx skills remove <name>` (keeps the lockfile in sync — don't
-  hand-delete). Matt Pocock's `personal/` (`obsidian-vault`, `edit-article`, `ask-matt`) and
-  `in-progress/` skills are prime candidates.
+  hand-delete). `skills-lock.json` lists each vendored skill with its source.
 - **Configure** the engineering skills for this repo: run `/setup-matt-pocock-skills` once (issue
   tracker, triage labels, domain-doc layout).
 - `react-doctor` is repo-owned; keep it for React projects, delete the folder otherwise.
