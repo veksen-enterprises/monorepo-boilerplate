@@ -60,17 +60,19 @@ directory. Delete these pieces if the project has no DB.
 - `packages/tailwind-config/` — Shared Tailwind CSS config
 - `packages/vitest-config/` — Shared Vitest config
 
-## Workflow — ALWAYS Follow This Order
+## Workflow
 
-1. **Research** — Read docs, source, and existing patterns first. If unfamiliar with a library/API, research it (WebFetch, docs, subagents). DO NOT guess. See `.claude/rules/research.md`.
-2. **Plan** — State what you'll do and why BEFORE writing code. Get confirmation on non-trivial changes. Use `/plan`.
-3. **Implement** — Write the code. Follow existing patterns (`.claude/rules/code-quality.md`).
-4. **Test** — Run the full test suite. Tests must pass. Write new tests for new code (`testing` skill).
-5. **Lint & Format** — `npm run lint:fix && npm run format`. Fix all issues.
-6. **Check types & Build** — `npm run check-types` then `npm run build`. Fix any errors.
-7. **Self-review** — Review your own diff as a senior engineer. Use `/review`.
-8. **Rebase & Validate** — Rebase against `main`, then re-run tests/lint/format/check-types/build.
-9. **Verify** — Never say "done" unless proven. Use `/finish` for the full checklist.
+Look up a library or API you don't know before using it; training data goes stale
+(`.claude/rules/research.md`). Follow existing patterns (`.claude/rules/code-quality.md`) and
+write tests for new code (`testing` skill).
+
+For a new feature or an architectural change, state the files, approach and risks, then
+proceed. Ask and wait only when the change can't be cheaply undone (a migration, a deletion,
+a push to `main`, a release, anything published), is a product call, or goes outside the ask.
+`/plan` is the version that always waits.
+
+Work is done when `/finish` passes: tests, lint, format, check-types and build are green,
+`/review` findings are resolved, and the branch is rebased on `main` with the checks re-run.
 
 ## Honesty Policy
 

@@ -19,7 +19,7 @@ Before declaring done, verify:
 
 ## Rules
 
-- Follow existing codebase patterns. Don't introduce new patterns without discussion.
+- Follow existing codebase patterns. When the task needs a new one, name it and say why in the plan or the PR body.
 - Prefer simple, boring code over clever code.
 - Don't over-engineer. Solve the problem at hand.
 - Run `npm run lint:fix && npm run format` after changes. Fix all issues.
