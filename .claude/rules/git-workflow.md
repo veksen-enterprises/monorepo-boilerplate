@@ -44,10 +44,4 @@
 
 ## Completing Work
 
-1. All tests pass (full suite).
-2. Linter and formatter: zero issues.
-3. Types check and build succeed.
-4. Self-review performed (`/review`).
-5. Rebase against main: `git fetch origin main && git rebase origin/main`.
-6. After rebase: re-run tests, lint, format, check-types, build.
-7. Only then declare complete.
+Work is complete when `/finish` passes; `CLAUDE.md` (Workflow) gives the criteria.

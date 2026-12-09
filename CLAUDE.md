@@ -96,7 +96,6 @@ Work is done when `/finish` passes: tests, lint, format, check-types and build a
 - Commit subjects and PR titles say what changed and why. A behavior change puts the effect in
   the subject; never let the mechanism stand in for it. A refactor's subject is the technical
   change.
-- Before completing: rebase against `main`, re-run all checks.
 - Never force-push shared history or expose secrets.
 
 See `.claude/rules/git-workflow.md` for full conventions.
