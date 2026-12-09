@@ -6,7 +6,7 @@ Run `git diff` and review for:
 2. **Error handling** — swallowed exceptions, missing error paths.
 3. **Security** — injection, auth bypass, data exposure, secret leaks.
 4. **Testing** — are there tests? Do they test meaningful behavior, not implementation?
-5. **Mock quality** — mocks used sparingly, at boundaries only?
+5. **Mock quality** — mocks only for unmanaged dependencies (`testing-philosophy.md`)?
 6. **Code clarity** — readable? Good names? Unnecessary complexity?
 7. **Dead code** — debugging leftovers, commented-out code, stray TODOs.
 8. **Consistency** — follows existing codebase patterns?
